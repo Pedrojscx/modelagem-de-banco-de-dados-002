@@ -14,3 +14,11 @@ VALUES
 (8, 'Henrique Silva', 'henrique@email.com'),
 (9, 'Isabela Ribeiro', 'isabela@email.com'),
 (10, 'Joao Pedro', 'joao@email.com');
+
+-- Eventos
+INSERT INTO eventos (id, nome, tipo, data_evento)
+VALUES
+(1, 'Introducao a Banco de Dados', 'Palestra', '2027-03-10'),
+(2, 'Modelagem Relacional', 'Workshop', '2027-03-12'),
+(3, 'SQL na Pratica', 'Workshop', '2027-03-15'),
+(4, 'Seguranca de Dados', 'Palestra', '2027-03-18');
