@@ -3,6 +3,7 @@
 **Banco de dados relacional para gestão de eventos técnicos e inscrições.**
 
 ## Modelo
+`inscricoes` é a tabela associativa da relação muitos para muitos entre participantes e eventos. Os dados inseridos são 10 participantes, 4 eventos e 16 inscrições.
 
 ```mermaid
 erDiagram
@@ -27,8 +28,6 @@ erDiagram
         VARCHAR status
     }
 ```
-
-`inscricoes` é a tabela associativa da relação muitos para muitos entre participantes e eventos. Os dados inseridos são 10 participantes, 4 eventos e 16 inscrições.
 
 ## Respostas
 
