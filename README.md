@@ -3,6 +3,7 @@
 **Banco de dados relacional para gestão de eventos técnicos e inscrições.**
 
 ## Modelo
+
 `inscricoes` é a tabela associativa da relação muitos para muitos entre participantes e eventos. Os dados inseridos são 10 participantes, 4 eventos e 16 inscrições.
 
 ```mermaid
@@ -71,7 +72,7 @@ erDiagram
 
 **5. Quantos eventos cada participante se inscreveu?**
 
-| participante | quantidade_inscricoes </
+| participante | quantidade_inscricoes |
 |---|---|
 | Ana Souza | 3 |
 | Bruno Lima | 2 |
@@ -82,11 +83,11 @@ erDiagram
 | Gabriela Martins | 1 |
 | Henrique Silva | 1 |
 | Isabela Ribeiro | 1 |
-| João Pedro | 2 |
+| Joao Pedro | 2 |
 
 **6. Quantas inscrições estão pendentes, confirmadas ou canceladas?**
 
-| status | quantidade_inscritos |
+| status | quantidade_inscricoes |
 |---|---|
 | cancelada | 3 |
 | confirmada | 7 |
@@ -94,42 +95,42 @@ erDiagram
 
 ## Atualização e exclusão
 
-**Atualizar o status das inscrições de um determinado participante.** 
+**Atualizar o status das inscrições de um determinado participante.**
 
 ```sql
 -- sql/04_atualizacao_exclusao.sql
-ATUALIZAR inscritos COMO i
+UPDATE inscricoes AS i
 SET status = 'confirmada'
-Participantes do DOS AS p
-ONDE i.idparticipante = p.id
-E p.nome = 'Ana Souza';
+FROM participantes AS p
+WHERE i.idparticipante = p.id
+AND p.nome = 'Ana Souza';
 ```
 
-**Removedor uma inscrição de um determinado participante.** 
+**Remover a inscrição de um determinado participante.**
 
 ```sql
 -- sql/04_atualizacao_exclusao.sql
-EXCLUIR DE inscricos COMO i
-Participantes da USANDO AS p, eventos AS e
-ONDE i.idparticipante = p.id
-E i.idevento = e.id
-E p.nome = 'Ana Souza'
-E e.nome = 'Modelagem Relacional';
-
+DELETE FROM inscricoes AS i
+USING participantes AS p, eventos AS e
+WHERE i.idparticipante = p.id
+AND i.idevento = e.id
+AND p.nome = 'Ana Souza'
+AND e.nome = 'Modelagem Relacional';
+```
 
 ## Estrutura
 
 ```
 modelagem-de-banco-de-dados-002/
 ├── sql/
-│ ├── 01_estrutura.sql # criação das tabelas e relacionamentos
-│ ├── 02_dados.sql # participantes, eventos e inscrições fictícias
-│ ├── 03_consultas.sql # como seis consultas pedidas
-│ └── 04_atualizacao_exclusao.sql # UPDATE e DELETE com critérios
-├── entrega.sql # arquivo único da entrega, junção dos quatro
-└── LEIA-ME.md
+│   ├── 01_estrutura.sql             # criação das tabelas e relacionamentos
+│   ├── 02_dados.sql                 # participantes, eventos e inscrições fictícios
+│   ├── 03_consultas.sql             # as seis consultas pedidas
+│   └── 04_atualizacao_exclusao.sql  # UPDATE e DELETE com critérios
+├── entrega.sql                      # arquivo único da entrega, junção dos quatro
+└── README.md
 ```
 
 ---
 
-<dividir alinhar="centro"><sub>Atividade 2 · Modelo de Banco de Dados · Pedro Lucas · 2026</sub></dividir>
+<div align="center"><sub>Atividade 2 · Modelagem de Banco de Dados · Pedro Lucas · 2026</sub></div>
