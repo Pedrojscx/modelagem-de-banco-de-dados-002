@@ -31,3 +31,10 @@ FROM eventos AS e, inscricoes AS i
 WHERE e.id = i.idevento
 GROUP BY e.id, e.nome
 ORDER BY e.nome ASC;
+
+-- 5. Quantos eventos cada participante se inscreveu?
+SELECT p.nome AS participante, COUNT(i.id) AS quantidade_inscricoes
+FROM participantes AS p, inscricoes AS i
+WHERE p.id = i.idparticipante
+GROUP BY p.id, p.nome
+ORDER BY p.nome ASC;
