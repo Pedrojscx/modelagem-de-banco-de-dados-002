@@ -38,3 +38,9 @@ FROM participantes AS p, inscricoes AS i
 WHERE p.id = i.idparticipante
 GROUP BY p.id, p.nome
 ORDER BY p.nome ASC;
+
+-- 6. Quantas inscricoes estao pendentes, confirmadas ou canceladas?
+SELECT status, COUNT(id) AS quantidade_inscricoes
+FROM inscricoes
+GROUP BY status
+ORDER BY status ASC;
