@@ -16,3 +16,11 @@ WHERE e.id = i.idevento
 AND p.id = i.idparticipante
 AND i.status = 'pendente'
 ORDER BY e.nome ASC, p.nome ASC;
+
+-- 3. Quais participantes se inscreveram em mais de um evento?
+SELECT p.nome AS participante, COUNT(i.idevento) AS quantidade_eventos
+FROM participantes AS p, inscricoes AS i
+WHERE p.id = i.idparticipante
+GROUP BY p.id, p.nome
+HAVING COUNT(i.idevento) > 1
+ORDER BY p.nome ASC;
