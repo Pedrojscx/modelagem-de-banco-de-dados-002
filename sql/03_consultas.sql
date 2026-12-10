@@ -24,3 +24,10 @@ WHERE p.id = i.idparticipante
 GROUP BY p.id, p.nome
 HAVING COUNT(i.idevento) > 1
 ORDER BY p.nome ASC;
+
+-- 4. Quantas pessoas se inscreveram em cada evento?
+SELECT e.nome AS evento, COUNT(i.id) AS quantidade_participantes
+FROM eventos AS e, inscricoes AS i
+WHERE e.id = i.idevento
+GROUP BY e.id, e.nome
+ORDER BY e.nome ASC;
